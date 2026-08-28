@@ -11,6 +11,7 @@ export default defineConfig({
             "@app": path.resolve(import.meta.dirname, "./src/app"),
             "@components": path.resolve(import.meta.dirname, "./src/components"),
             "@domains-pokemon": path.resolve(import.meta.dirname, "./src/domains/pokemon"),
+            "@domains-auth": path.resolve(import.meta.dirname, "./src/domains/auth"),
             "@layouts": path.resolve(import.meta.dirname, "./src/layouts"),
             "@pages": path.resolve(import.meta.dirname, "./src/pages")
         },

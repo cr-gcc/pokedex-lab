@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useSearchParams } from 'react-router'
 import { useGetPokemonListQuery } from "@domains-pokemon/api/pokemonApi"
 import { GeneralLoading } from "@components/ui/GeneralLoading"
 import { GeneralError } from "@components/ui/GeneralError"
@@ -9,8 +10,11 @@ import { PokemonPagination } from "@domains-pokemon/components/PokemonPagination
 
 export function HomePage() {
     const [search, setSearch] = useState('');
-    const [page, setPage] = useState(1);
-
+    const [searchParams, setSearchParams] = useSearchParams()
+    //const [page, setPage] = useState(1);
+    const page = Number(
+        searchParams.get('page') ?? 1
+    )
     const {
         data,
         isLoading,
@@ -31,11 +35,15 @@ export function HomePage() {
         : 0
 
     const handlePrevPage = () => {
-        setPage((prevPage) => prevPage - 1);
+        if (page > 1) {
+            setSearchParams({ page: String(page - 1) })
+        }
     }
 
     const handleNextPage = () => {
-        setPage((prevPage) => prevPage + 1);
+        if (page < totalPages) {
+            setSearchParams({ page: String(page + 1) })
+        }
     }
 
     return (
