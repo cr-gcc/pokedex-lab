@@ -1,8 +1,9 @@
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { DropdownButton } from '@/components/ui/DropdownButton'
 import pokebolaLogo from '@/assets/images/logos/pokebola_logo.png'
 
 export function Header() {
+    const navigate = useNavigate()
     return (
         <header className="bg-slate-900">
             <div className="mx-auto flex h-20 items-center gap-8 px-4 sm:px-6 lg:px-8">
@@ -24,24 +25,17 @@ export function Header() {
                                 <Link to="/favorites" className="text-[#c85048] transition hover:text-[#a82028]"> Favoritos </Link>
                             </li>
                             <li>
-                                <button
-                                    className="cursor-pointer text-[#c85048] transition hover:text-[#a82028]"
-                                    onClick={() => alert('Usuario')}
-                                >
-                                    Usuario
-                                </button>
-                            </li>
-                            <li>
                                 <DropdownButton
                                     label="Usuario"
+                                    className="cursor-pointer text-[#c85048] transition hover:text-[#a82028]"
                                     options={[
                                         {
                                             label: 'Login',
-                                            onClick: () => console.log('Login')
+                                            onClick: () => navigate('/login')
                                         },
                                         {
-                                            label: 'Logout',
-                                            onClick: () => console.log('Logout')
+                                            label: 'Registro',
+                                            onClick: () => navigate('/register')
                                         }
                                     ]}
                                 />

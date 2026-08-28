@@ -3,12 +3,17 @@ import { HomePage } from "@domains-pokemon/pages/HomePage";
 import { PokemonDetailPage } from "@domains-pokemon/pages/PokemonDetailPage";
 import { FavoritesPage } from "@domains-pokemon/pages/FavoritesPage";
 import { LoginPage } from "@domains-auth/pages/LoginPage";
+import { RegisterPage } from "@domains-auth/pages/RegisterPage";
 import { RootLayout } from "@layouts/RootLayout";
 
 export const router = createBrowserRouter([
     {
         path: '/login',
         element: <LoginPage />,
+    },
+    {
+        path: '/register',
+        element: <RegisterPage />,
     },
     {
         path: '/',
