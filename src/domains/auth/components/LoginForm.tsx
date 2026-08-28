@@ -1,13 +1,19 @@
-import { useState } from "react"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { loginSchema, type LoginFormValues } from "../schemas/login.schema"
 
 export function LoginForm() {
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+    } = useForm<LoginFormValues>({
+        resolver: zodResolver(loginSchema),
+    })
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        console.log({ email, password });
-    };
+    function onSubmit(data: LoginFormValues) {
+        console.log(data)
+    }
 
     return (
         <div className="relative w-full max-w-md bg-white/10 backdrop-blur-md rounded-3xl shadow-2xl p-8 border border-white/20 z-10">
@@ -15,7 +21,7 @@ export function LoginForm() {
                 <h1 className="text-5xl text-white mb-2">Bienvenido</h1>
                 <p className="text-indigo-200 text-md">Por favor, inicia sesión en tu cuenta</p>
             </div>
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                 <div>
                     <label className="block text-md font-medium text-indigo-100 mb-2" htmlFor="email">
                         Correo electrónico
@@ -23,12 +29,15 @@ export function LoginForm() {
                     <input
                         id="email"
                         type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        {...register('email')}
                         className="w-full text-md px-4 py-2 bg-white/5 border border-white/10 rounded-xl focus:ring-2 focus:ring-red-600 focus:border-transparent outline-none text-white transition-all placeholder-white/30"
                         placeholder="tu@correo.com"
-                        required
                     />
+                    {errors.email?.message && (
+                        <p className="text-red-800 text-md mt-2 text-center">
+                            {errors.email.message}
+                        </p>
+                    )}
                 </div>
                 <div>
                     <label className="block text-md font-medium text-indigo-100 mb-2" htmlFor="password">
@@ -37,22 +46,18 @@ export function LoginForm() {
                     <input
                         id="password"
                         type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
+                        {...register('password')}
                         className="w-full text-md px-4 py-2 bg-white/5 border border-white/10 rounded-xl focus:ring-2 focus:ring-red-600 focus:border-transparent outline-none text-white transition-all placeholder-white/30"
                         placeholder="••••••••"
-                        required
                     />
+                    {errors.password?.message && (
+                        <p className="text-red-800 text-md mt-2 text-center">
+                            {errors.password.message}
+                        </p>
+                    )}
                 </div>
-                <div className="flex items-center justify-between">
-                    <label className="flex items-center">
-                        <input
-                            type="checkbox"
-                            className="w-4 h-4 rounded border-white/20 text-indigo-500 focus:ring-indigo-500 bg-white/5"
-                        />
-                        <span className="ml-2 text-sm text-indigo-200">Recordarme</span>
-                    </label>
-                    <a href="#" className="text-sm text-indigo-300 hover:text-indigo-200 transition-colors">
+                <div className="flex items-center justify-center">
+                    <a href="#" className="text-md text-indigo-300 hover:text-indigo-200 transition-colors">
                         ¿Olvidaste tu contraseña?
                     </a>
                 </div>
