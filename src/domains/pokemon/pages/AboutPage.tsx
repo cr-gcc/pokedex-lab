@@ -31,7 +31,7 @@ export function AboutPage() {
                     <li>Integración con REST API externa (<span className="text-slate-100 font-semibold">PokéAPI</span>) con tipado estricto en TypeScript.</li>
                 </ul>
                 <h2 className='text-lg font-semibold text-slate-200 mb-3'>Stack tecnológico</h2>
-                <div className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-3 w-full'>
+                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 w-full'>
                     {/* React */}
                     <a href="https://reactjs.org/" target="_blank" className='flex items-center gap-3 bg-slate-700/60 border border-slate-600 rounded-xl p-3 hover:border-cyan-500 transition-colors cursor-pointer'>
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="-11.5 -10.23174 23 20.46348" className='w-8 h-8 text-cyan-400 shrink-0' fill="currentColor">
