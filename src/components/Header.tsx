@@ -11,7 +11,6 @@ export function Header() {
                     <span className="sr-only">Home</span>
                     <img src={pokebolaLogo} alt="Logo Pokemon" className="w-12 h-12" />
                 </Link>
-
                 <div className="flex flex-1 items-center justify-end gap-4">
                     <nav aria-label="Global" className="hidden md:block">
                         <ul className="flex items-center gap-6 text-lg">
@@ -19,7 +18,7 @@ export function Header() {
                                 <Link to="/" className="text-[#c85048] transition hover:text-[#a82028]"> Home </Link>
                             </li>
                             <li>
-                                <a className="text-[#c85048] transition hover:text-[#a82028]" href="#"> Acerca de </a>
+                                <Link to="/about" className="text-[#c85048] transition hover:text-[#a82028]"> La App </Link>
                             </li>
                             <li>
                                 <Link to="/favorites" className="text-[#c85048] transition hover:text-[#a82028]"> Favoritos </Link>
