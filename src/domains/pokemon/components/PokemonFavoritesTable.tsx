@@ -7,8 +7,8 @@ export interface PokemonTableProps {
 export function PokemonFavoritesTable({ pokemons }: PokemonTableProps) {
 
     return (
-        <div className="rounded-xl border border-slate-600 px-4 pt-2 pb-3">
-            <table className="w-full text-left">
+        <div className="rounded-xl border border-slate-600 px-4 pt-2 pb-3 overflow-x-auto">
+            <table className="min-w-full text-left">
                 <thead className="border-b border-slate-600">
                     <tr className="text-blue-500">
                         <th className="p-2">#</th>

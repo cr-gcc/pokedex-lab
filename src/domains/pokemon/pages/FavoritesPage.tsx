@@ -20,7 +20,7 @@ export function FavoritesPage() {
                     <h3 className="text-slate-300 text-2xl">No tienes pokémons favoritos.</h3>
                 </div>
             ) : (
-                <div className='bg-slate-700 rounded-2xl p-4'>
+                <div className='bg-slate-700 rounded-2xl p-4 w-full'>
                     {/*<PokemonMinList pokemons={favorites} />*/}
                     <PokemonFavoritesTable pokemons={favorites} />
                 </div>
