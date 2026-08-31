@@ -28,7 +28,7 @@ Un proyecto exploratorio construido para dominar el ecosistema moderno de **gest
 src/
 ├── app/
 │   ├── store/          # configureStore + persistor
-│   └── router/         # React Router v7 con rutas protegidas
+│   └── router/         # React Router v8 con rutas protegidas
 ├── domains/
 │   ├── pokemon/
 │   │   ├── api/        # RTK Query: pokemonApi (getPokemonList, getPokemonDetail)
@@ -74,8 +74,8 @@ const schema = z.object({
 
 ```bash
 # 1. Clonar e instalar dependencias
-git clone https://github.com/tu-usuario/redux-demo.git
-cd redux-demo
+git clone https://github.com/cr-gcc/pokedex-lab.git
+cd pokedex-lab
 npm install
 
 # 2. Dev server
