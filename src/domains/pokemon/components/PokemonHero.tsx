@@ -14,10 +14,10 @@ export const PokemonHero = () => {
 
             <div className="relative z-10 max-w-3xl">
                 <h1 className='text-6xl md:text-7xl text-yellow-400 font-semibold capitalize drop-shadow-lg mb-4'>
-                    Pokémon Trading Card
+                    Pokédex Lab
                 </h1>
                 <p className='text-slate-100 text-xl md:text-2xl mt-1 font-medium drop-shadow-md'>
-                    ¡Elige un Pokémon para comenzar y coleccionalos todos!
+                    ¡Encuentra tu pokémon favorito!
                 </p>
             </div>
         </div>
