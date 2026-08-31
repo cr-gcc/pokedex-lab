@@ -1,11 +1,18 @@
 import { useState } from 'react'
+import { useDispatch } from "react-redux"
+import { useAppSelector } from "@app/store/hooks"
+import { logout } from "@domains-auth/feautures/session/authSlice"
+import { selectIsAuthenticated, selectUser } from '@domains-auth/feautures/session/authSelectors'
 import { Link, useNavigate } from 'react-router'
 import { DropdownButton } from '@/components/ui/DropdownButton'
 import pokebolaLogo from '@/assets/images/logos/pokebola_logo.png'
 import pokedexLogo from '@/assets/images/logos/pokedex.png'
 
 export function Header() {
+    const dispatch = useDispatch()
     const navigate = useNavigate()
+    const isAuthenticated = useAppSelector(selectIsAuthenticated)
+    const user = useAppSelector(selectUser)
     const [mobileOpen, setMobileOpen] = useState(false)
 
     function closeMobile() {
@@ -15,6 +22,10 @@ export function Header() {
     function mobileNavigate(path: string) {
         navigate(path)
         closeMobile()
+    }
+
+    function handleLogout() {
+        dispatch(logout())
     }
 
     return (
@@ -35,23 +46,42 @@ export function Header() {
                                 <li>
                                     <Link to="/about" className="text-[#c85048] transition hover:text-[#a82028]"> La App </Link>
                                 </li>
-                                <li>
-                                    <Link to="/favorites" className="text-[#c85048] transition hover:text-[#a82028]"> Favoritos </Link>
-                                </li>
+                                {isAuthenticated && (
+                                    <li>
+                                        <Link to="/favorites" className="text-[#c85048] transition hover:text-[#a82028]"> Favoritos </Link>
+                                    </li>
+                                )}
                                 <li>
                                     <DropdownButton
-                                        label="Usuario"
+                                        label={user?.username ?? 'Usuario'}
                                         className="cursor-pointer text-[#c85048] transition hover:text-[#a82028]"
                                         options={[
-                                            {
+                                            !isAuthenticated && {
                                                 label: 'Login',
+                                                iconClassName: "fa-solid fa-right-to-bracket",
                                                 onClick: () => navigate('/login')
                                             },
-                                            {
+                                            !isAuthenticated && {
                                                 label: 'Registro',
+                                                iconClassName: "fa-solid fa-user-plus",
                                                 onClick: () => navigate('/register')
+                                            },
+                                            isAuthenticated && {
+                                                label: 'Mi Perfil',
+                                                iconClassName: "fa-solid fa-user",
+                                                onClick: () => { }
+                                            },
+                                            isAuthenticated && {
+                                                label: 'Mi Deck',
+                                                iconClassName: "fa-solid fa-list",
+                                                onClick: () => navigate('/favorites')
+                                            },
+                                            isAuthenticated && {
+                                                label: 'Logout',
+                                                iconClassName: "fa-solid fa-right-to-bracket",
+                                                onClick: () => handleLogout()
                                             }
-                                        ]}
+                                        ].filter(Boolean)}
                                     />
                                 </li>
                             </ul>
@@ -125,33 +155,47 @@ export function Header() {
                             La App
                         </Link>
                     </li>
-                    <li>
-                        <Link
-                            to="/favorites"
-                            onClick={closeMobile}
-                            className="flex items-center gap-3 py-3 px-4 rounded-xl text-[#c85048] hover:bg-slate-800 transition-colors"
-                        >
-                            <i className="fa-solid fa-heart w-5 text-center" aria-hidden="true" />
-                            Favoritos
-                        </Link>
-                    </li>
-
+                    {isAuthenticated && (
+                        <li>
+                            <Link
+                                to="/favorites"
+                                onClick={closeMobile}
+                                className="flex items-center gap-3 py-3 px-4 rounded-xl text-[#c85048] hover:bg-slate-800 transition-colors"
+                            >
+                                <i className="fa-solid fa-heart w-5 text-center" aria-hidden="true" />
+                                Favoritos
+                            </Link>
+                        </li>
+                    )}
                     <li className="mt-auto pt-6 border-t border-slate-700">
                         <p className="text-slate-500 text-sm uppercase tracking-widest mb-3 px-4">Cuenta</p>
-                        <button
-                            onClick={() => mobileNavigate('/login')}
-                            className="w-full flex items-center gap-3 py-3 px-4 rounded-xl text-[#c85048] hover:bg-slate-800 transition-colors"
-                        >
-                            <i className="fa-solid fa-right-to-bracket w-5 text-center" aria-hidden="true" />
-                            Login
-                        </button>
-                        <button
-                            onClick={() => mobileNavigate('/register')}
-                            className="w-full flex items-center gap-3 py-3 px-4 rounded-xl text-[#c85048] hover:bg-slate-800 transition-colors"
-                        >
-                            <i className="fa-solid fa-user-plus w-5 text-center" aria-hidden="true" />
-                            Registro
-                        </button>
+                        {!isAuthenticated && (
+                            <button
+                                onClick={() => mobileNavigate('/login')}
+                                className="w-full flex items-center gap-3 py-3 px-4 rounded-xl text-[#c85048] hover:bg-slate-800 transition-colors"
+                            >
+                                <i className="fa-solid fa-right-to-bracket w-5 text-center" aria-hidden="true" />
+                                Login
+                            </button>
+                        )}
+                        {!isAuthenticated && (
+                            <button
+                                onClick={() => mobileNavigate('/register')}
+                                className="w-full flex items-center gap-3 py-3 px-4 rounded-xl text-[#c85048] hover:bg-slate-800 transition-colors"
+                            >
+                                <i className="fa-solid fa-user-plus w-5 text-center" aria-hidden="true" />
+                                Registro
+                            </button>
+                        )}
+                        {isAuthenticated && (
+                            <button
+                                onClick={() => handleLogout()}
+                                className="w-full flex items-center gap-3 py-3 px-4 rounded-xl text-[#c85048] hover:bg-slate-800 transition-colors"
+                            >
+                                <i className="fa-solid fa-right-to-bracket w-5 text-center" aria-hidden="true" />
+                                Logout
+                            </button>
+                        )}
                     </li>
                 </ul>
             </nav>

@@ -5,6 +5,7 @@ export interface DropdownButtonProps {
     className?: string
     options: {
         label: string
+        iconClassName?: string
         onClick: () => void
     }[]
 }
@@ -41,15 +42,15 @@ export function DropdownButton({ label, className = DEFAULT_STYLES, options }: D
             </button>
 
             {isOpenMenu && (
-                <div className="absolute bg-[#c85048] text-white right-0 mt-1.5 max-w-fit rounded-md shadow-lg ring-1 ring-black/5 z-50 overflow-hidden">
+                <div className="absolute bg-[#c85048] text-white right-0 mt-1.5 w-max max-w-48 rounded-md shadow-lg ring-1 ring-black/5 z-50 overflow-hidden">
                     <div className="py-1" role="menu">
                         {options.map((option) => (
                             <button
                                 key={option.label}
-                                className="cursor-pointer block px-4 py-1 text-base text-gray-300 hover:text-white transition-colors"
+                                className="cursor-pointer block w-full text-left whitespace-normal px-4 py-1 text-base text-gray-300 hover:text-white transition-colors"
                                 onClick={() => handleOptionClick(option.onClick)}
                             >
-                                {option.label}
+                                {option.iconClassName && <span className={option.iconClassName + " mr-1"}></span>} {option.label}
                             </button>
                         ))}
                     </div>

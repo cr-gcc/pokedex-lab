@@ -1,7 +1,10 @@
 import { Link } from 'react-router'
+import { useAppSelector } from '@/app/store/hooks'
+import { selectIsAuthenticated } from '@/domains/auth/feautures/session/authSelectors'
 import pokemonLogo from '@/assets/images/logos/pokemon_logo.png'
 
 export function Footer() {
+    const isAuthenticated = useAppSelector(selectIsAuthenticated)
     const goToTop = () => {
         window.scrollTo({ top: 0, behavior: 'smooth' })
     }
@@ -45,13 +48,15 @@ export function Footer() {
                         </li>
 
                         <li>
-                            <Link
-                                to="/favorites"
-                                onClick={goToTop}
-                                className="text-[#c85048] transition hover:text-[#a82028]"
-                            >
-                                Favoritos
-                            </Link>
+                            {isAuthenticated && (
+                                <Link
+                                    to="/favorites"
+                                    onClick={goToTop}
+                                    className="text-[#c85048] transition hover:text-[#a82028]"
+                                >
+                                    Favoritos
+                                </Link>
+                            )}
                         </li>
                     </ul>
                 </div>

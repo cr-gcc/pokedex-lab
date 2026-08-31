@@ -6,15 +6,22 @@ import { FavoritesPage } from "@domains-pokemon/pages/FavoritesPage";
 import { LoginPage } from "@domains-auth/pages/LoginPage";
 import { RegisterPage } from "@domains-auth/pages/RegisterPage";
 import { RootLayout } from "@layouts/RootLayout";
+import { ProtectedRoute } from "./ProtectedRoute";
+import { GuestRoute } from "./GuestRoute";
 
 export const router = createBrowserRouter([
     {
-        path: '/login',
-        element: <LoginPage />,
-    },
-    {
-        path: '/register',
-        element: <RegisterPage />,
+        element: <GuestRoute />,
+        children: [
+            {
+                path: '/login',
+                element: <LoginPage />,
+            },
+            {
+                path: '/register',
+                element: <RegisterPage />,
+            },
+        ]
     },
     {
         path: '/',
@@ -33,8 +40,13 @@ export const router = createBrowserRouter([
                 element: <AboutPage />,
             },
             {
-                path: 'favorites',
-                element: <FavoritesPage />,
+                element: <ProtectedRoute />,
+                children: [
+                    {
+                        path: 'favorites',
+                        element: <FavoritesPage />,
+                    }
+                ]
             }
         ]
     }

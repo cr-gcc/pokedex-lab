@@ -2,8 +2,8 @@ import { configureStore } from '@reduxjs/toolkit';
 import { persistReducer, persistStore, FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER } from 'redux-persist'
 import { pokemonApi } from '@domains-pokemon/api/pokemonApi';
 import favoritesReducer from '@/domains/pokemon/features/favorites/favoritesSlice';
+import authReducer from '@/domains/auth/feautures/session/authSlice';
 
-// Custom storage wrapper to avoid Vite module resolution issues with redux-persist/lib/storage
 const storage = {
     getItem: (key: string) => Promise.resolve(window.localStorage.getItem(key)),
     setItem: (key: string, value: string) => {
@@ -16,12 +16,19 @@ const storage = {
     },
 };
 
+/* Favorites */
 const favoritesPersistConfig = {
     key: 'favorites',
     storage
 }
-
 const persistedFavoritesReducer = persistReducer(favoritesPersistConfig, favoritesReducer);
+
+/* Auth */
+const authPersistConfig = {
+    key: 'auth',
+    storage,
+}
+const persistedAuthReducer = persistReducer(authPersistConfig, authReducer);
 
 export const store = configureStore({
     reducer: {
@@ -30,6 +37,8 @@ export const store = configureStore({
         [pokemonApi.reducerPath]: pokemonApi.reducer,
         // Redux Toolkit: Logic
         favorites: persistedFavoritesReducer,
+        /*  Users */
+        auth: persistedAuthReducer,
     },
     middleware: (getDefaultMiddleware) =>
         getDefaultMiddleware({

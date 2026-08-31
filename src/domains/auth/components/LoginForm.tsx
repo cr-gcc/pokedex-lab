@@ -1,8 +1,19 @@
+import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { loginSchema, type LoginFormValues } from "../schemas/login.schema"
+import { useDispatch } from "react-redux"
+import { login } from "../feautures/session/authSlice"
+import { ProgressBar } from "@/components/ui/PorgressBar"
+import { useNavigate } from "react-router"
 
 export function LoginForm() {
+    const dispatch = useDispatch()
+    const navigate = useNavigate()
+
+    const [loading, setLoading] = useState(false)
+    const [generalError, setGeneralError] = useState('')
+
     const {
         register,
         handleSubmit,
@@ -12,16 +23,38 @@ export function LoginForm() {
     })
 
     function onSubmit(data: LoginFormValues) {
-        console.log(data)
+        setGeneralError('')
+        if (
+            data.email === 'user@pokemon.com' &&
+            data.password === '123456'
+        ) {
+            setLoading(true)
+            setTimeout(() => {
+                setLoading(false)
+                dispatch(login({
+                    id: 1,
+                    username: 'Ash Ketchum',
+                    email: data.email,
+                }))
+                navigate('/')
+            }, 1500)
+        }
+        else {
+            setGeneralError('Correo electrónico o contraseña incorrectos')
+        }
+    }
+
+    function credentials() {
+        alert(`Email: user@pokemon.com\nPassword: 123456`)
     }
 
     return (
         <div className="relative w-full max-w-md bg-white/10 backdrop-blur-md rounded-3xl shadow-2xl p-8 border border-white/20 z-10">
             <div className="text-center mb-8">
                 <h1 className="text-5xl text-white mb-2">Bienvenido</h1>
-                <p className="text-indigo-200 text-md">Por favor, inicia sesión en tu cuenta</p>
+                <p className="text-indigo-200 text-md">Da click en "¿Olvidaste tu contraseña?" para ver las credenciales de prueba.</p>
             </div>
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 <div>
                     <label className="block text-md font-medium text-indigo-100 mb-2" htmlFor="email">
                         Correo electrónico
@@ -57,9 +90,12 @@ export function LoginForm() {
                     )}
                 </div>
                 <div className="flex items-center justify-center">
-                    <a href="#" className="text-md text-indigo-300 hover:text-indigo-200 transition-colors">
+                    <button
+                        type="button"
+                        onClick={credentials} className="text-md text-indigo-300 hover:text-indigo-200 transition-colors cursor-pointer"
+                    >
                         ¿Olvidaste tu contraseña?
-                    </a>
+                    </button>
                 </div>
                 <button
                     type="submit"
@@ -67,6 +103,12 @@ export function LoginForm() {
                 >
                     Iniciar Sesión
                 </button>
+                {generalError && (
+                    <p className="text-red-400 text-lg text-center">
+                        {generalError}
+                    </p>
+                )}
+                {loading && <ProgressBar />}
             </form>
         </div>
     )
