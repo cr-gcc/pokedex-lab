@@ -9,10 +9,16 @@ import { RegisterPage } from "@domains-auth/pages/RegisterPage";
 import { RootLayout } from "@layouts/RootLayout";
 import { ProtectedRoute } from "./ProtectedRoute";
 import { GuestRoute } from "./GuestRoute";
+import { ErrorPage } from "@pages/ErrorPage";
 
 const FavoritesPage = lazy(() => import("@domains-pokemon/pages/FavoritesPage"))
 
 export const router = createBrowserRouter([
+
+    {
+        path: '*',
+        element: <ErrorPage />,
+    },
 
     {
         element: <GuestRoute />,
@@ -30,6 +36,7 @@ export const router = createBrowserRouter([
     {
         path: '/',
         element: <RootLayout />,
+        errorElement: <ErrorPage />,
         children: [
             {
                 index: true,
@@ -42,6 +49,10 @@ export const router = createBrowserRouter([
             {
                 path: 'about',
                 element: <AboutPage />,
+            },
+            {
+                path: '*',
+                element: <ErrorPage />,
             },
             {
                 element: <ProtectedRoute />,

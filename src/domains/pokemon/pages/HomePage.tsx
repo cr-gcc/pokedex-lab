@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { useSearchParams } from 'react-router'
 import { useGetPokemonListQuery } from "@domains-pokemon/api/pokemonApi"
-import { GeneralLoading } from "@components/ui/GeneralLoading"
+import { SplashScreenLoading } from "@components/ui/SplashScreenLoading"
 import { GeneralError } from "@components/ui/GeneralError"
 import { PokemonHero } from "@domains-pokemon/components/PokemonHero"
 import { PokemonSearch } from "@domains-pokemon/components/PokemonSearch"
@@ -63,7 +63,7 @@ export function HomePage() {
                         />
                     </>
                 }
-                {(isLoading || isFetching) && <GeneralLoading />}
+                {(isLoading || isFetching) && <SplashScreenLoading />}
                 {isError && <GeneralError />}
             </div>
         </>
