@@ -4,7 +4,7 @@
 
 Un proyecto exploratorio construido para dominar el ecosistema moderno de **gestión de estado global** en React. Consume la [PokéAPI](https://pokeapi.co/) pública para demostrar patrones de producción en un contexto divertido y familiar.
 
-🔗 **[Demo en vivo →](https://your-vercel-url.vercel.app)** &nbsp;·&nbsp; 🧑‍💻 Hecho con fines de aprendizaje
+🔗 **[Demo en vivo →](https://pokedex-lab.vercel.app/)** &nbsp;·&nbsp; 🧑‍💻 Hecho con fines de aprendizaje
 
 ---
 
