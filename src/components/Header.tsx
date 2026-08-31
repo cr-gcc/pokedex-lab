@@ -129,12 +129,15 @@ export function Header() {
                 </div>
 
                 {/* Drawer links */}
-                <ul className="flex flex-col px-6 py-8 gap-2 text-lg flex-1">
+                <div className="px-6 py-3 border-b border-slate-700">
+                    <h3 className='text-blue-400'>Hola {user?.username ? user.username : 'Invitado'}!</h3>
+                </div>
+                <ul className="flex flex-col px-6 py-3 gap-2 text-lg flex-1">
                     <li>
                         <Link
                             to="/"
                             onClick={closeMobile}
-                            className="flex items-center gap-3 py-3 px-4 rounded-xl text-[#c85048] hover:bg-slate-800 transition-colors"
+                            className="flex items-center gap-3 py-2 px-4 rounded-xl text-[#c85048] hover:bg-slate-800 transition-colors"
                         >
                             <i className="fa-solid fa-house w-5 text-center" aria-hidden="true" />
                             Home
@@ -144,7 +147,7 @@ export function Header() {
                         <Link
                             to="/about"
                             onClick={closeMobile}
-                            className="flex items-center gap-3 py-3 px-4 rounded-xl text-[#c85048] hover:bg-slate-800 transition-colors"
+                            className="flex items-center gap-3 py-2 px-4 rounded-xl text-[#c85048] hover:bg-slate-800 transition-colors"
                         >
                             <i className="fa-solid fa-circle-info w-5 text-center" aria-hidden="true" />
                             La App
@@ -155,7 +158,7 @@ export function Header() {
                             <Link
                                 to="/favorites"
                                 onClick={closeMobile}
-                                className="flex items-center gap-3 py-3 px-4 rounded-xl text-[#c85048] hover:bg-slate-800 transition-colors"
+                                className="flex items-center gap-3 py-2 px-4 rounded-xl text-[#c85048] hover:bg-slate-800 transition-colors"
                             >
                                 <i className="fa-solid fa-heart w-5 text-center" aria-hidden="true" />
                                 Favoritos
