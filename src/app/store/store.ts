@@ -2,7 +2,7 @@ import { configureStore } from '@reduxjs/toolkit';
 import { persistReducer, persistStore, FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER } from 'redux-persist'
 import { pokemonApi } from '@domains-pokemon/api/pokemonApi';
 import favoritesReducer from '@/domains/pokemon/features/favorites/favoritesSlice';
-import authReducer from '@/domains/auth/feautures/session/authSlice';
+import authReducer from '@/domains/auth/features/session/authSlice';
 
 const storage = {
     getItem: (key: string) => Promise.resolve(window.localStorage.getItem(key)),

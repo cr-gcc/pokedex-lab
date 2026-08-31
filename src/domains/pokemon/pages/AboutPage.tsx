@@ -13,7 +13,7 @@ export function AboutPage() {
             </div>
             <div className='bg-slate-700 rounded-2xl px-4 pb-4 pt-2 w-full'>
                 <p className='text-slate-300 text-lg leading-relaxed mb-6 pt-2'>
-                    Aplicación web de gestión de Pokémon construida con el stack moderno de{' '}
+                    Aplicación web de busqueda, detalle y gestión de pokémones construida con el stack moderno de{' '}
                     <span className='text-yellow-400 font-semibold'>React 19</span>, demuestra arquitectura escalable, estado global persistente y consumo
                     de API real en un dominio concreto y funcional.
                 </p>

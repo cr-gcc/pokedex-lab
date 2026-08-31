@@ -1,20 +1,27 @@
 import { useState } from 'react'
 import { useDispatch } from "react-redux"
 import { useAppSelector } from "@app/store/hooks"
-import { logout } from "@domains-auth/feautures/session/authSlice"
-import { selectIsAuthenticated, selectUser } from '@domains-auth/feautures/session/authSelectors'
+import { logout } from "@/domains/auth/features/session/authSlice"
+import { selectIsAuthenticated, selectUser } from '@/domains/auth/features/session/authSelectors'
 import { Link, useNavigate } from 'react-router'
 import { DropdownButton } from '@/components/ui/DropdownButton'
+import { ProfileModal } from '@/domains/auth/components/ProfileModal'
 import pokebolaLogo from '@/assets/images/logos/pokebola_logo.png'
 import pokedexLogo from '@/assets/images/logos/pokedex.png'
 
 export function Header() {
+    /*Redux store*/
     const dispatch = useDispatch()
+    /*Router*/
     const navigate = useNavigate()
+    /*Selectors*/
     const isAuthenticated = useAppSelector(selectIsAuthenticated)
     const user = useAppSelector(selectUser)
+    /*Local state*/
     const [mobileOpen, setMobileOpen] = useState(false)
+    const [isProfileOpen, setIsProfileOpen] = useState(false)
 
+    /*Closures*/
     function closeMobile() {
         setMobileOpen(false)
     }
@@ -28,8 +35,13 @@ export function Header() {
         dispatch(logout())
     }
 
+    function handleProfile() {
+        setIsProfileOpen(true)
+    }
+
     return (
         <>
+            {/* Desktop nav */}
             <header className="bg-slate-900 relative z-40">
                 <div className="mx-auto flex h-20 items-center gap-8 px-4 sm:px-6 lg:px-8">
                     <Link to="/" className="block" onClick={closeMobile}>
@@ -37,7 +49,6 @@ export function Header() {
                         <img src={pokebolaLogo} alt="Logo Pokemon" className="w-12 h-12" />
                     </Link>
                     <div className="flex flex-1 items-center justify-end gap-4">
-                        {/* Desktop nav */}
                         <nav aria-label="Global" className="hidden md:block">
                             <ul className="flex items-center gap-6 text-lg">
                                 <li>
@@ -69,7 +80,7 @@ export function Header() {
                                             isAuthenticated && {
                                                 label: 'Mi Perfil',
                                                 iconClassName: "fa-solid fa-user",
-                                                onClick: () => { alert('Mi Perfil') }
+                                                onClick: () => { handleProfile() }
                                             },
                                             isAuthenticated && {
                                                 label: 'Logout',
@@ -110,7 +121,6 @@ export function Header() {
                 onClick={closeMobile}
                 aria-hidden="true"
             />
-            {/* Mobile drawer */}
             <nav
                 id="mobile-drawer"
                 aria-label="Menú móvil"
@@ -127,7 +137,6 @@ export function Header() {
                         <i className="fa-solid fa-xmark text-2xl" aria-hidden="true" />
                     </button>
                 </div>
-
                 {/* Drawer links */}
                 <div className="px-6 py-3 border-b border-slate-700">
                     <h3 className='text-blue-400 text-xl'>Hola {user?.username ? user.username : 'Invitado'}!</h3>
@@ -187,6 +196,15 @@ export function Header() {
                         )}
                         {isAuthenticated && (
                             <button
+                                onClick={() => handleProfile()}
+                                className="w-full flex items-center gap-3 py-3 px-4 rounded-xl text-[#c85048] hover:bg-slate-800 transition-colors"
+                            >
+                                <i className="fa-solid fa-user w-5 text-center" aria-hidden="true" />
+                                Mi Perfil
+                            </button>
+                        )}
+                        {isAuthenticated && (
+                            <button
                                 onClick={() => handleLogout()}
                                 className="w-full flex items-center gap-3 py-3 px-4 rounded-xl text-[#c85048] hover:bg-slate-800 transition-colors"
                             >
@@ -197,6 +215,9 @@ export function Header() {
                     </li>
                 </ul>
             </nav>
+
+            <ProfileModal isOpen={isProfileOpen} onClose={() => setIsProfileOpen(false)} />
+
         </>
     )
 }

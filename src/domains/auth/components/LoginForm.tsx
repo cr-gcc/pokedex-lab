@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { loginSchema, type LoginFormValues } from "../schemas/login.schema"
 import { useDispatch } from "react-redux"
-import { login } from "../feautures/session/authSlice"
+import { login } from "../features/session/authSlice"
 import { ProgressBar } from "@/components/ui/PorgressBar"
 import { useNavigate } from "react-router"
 

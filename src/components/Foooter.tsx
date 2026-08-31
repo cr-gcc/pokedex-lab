@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { useAppSelector } from '@/app/store/hooks'
-import { selectIsAuthenticated } from '@/domains/auth/feautures/session/authSelectors'
+import { selectIsAuthenticated } from '@/domains/auth/features/session/authSelectors'
 import pokemonLogo from '@/assets/images/logos/pokemon_logo.png'
 
 export function Footer() {
