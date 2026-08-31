@@ -3,7 +3,7 @@ import { useAppSelector } from '@/app/store/hooks'
 import { selectFavorites } from '@domains-pokemon/features/favorites/favoritesSelectors'
 import { PokemonFavoritesTable } from '@domains-pokemon/components/PokemonFavoritesTable'
 
-export function FavoritesPage() {
+function FavoritesPage() {
     const favorites = useAppSelector(selectFavorites)
     return (
         <>
@@ -28,3 +28,5 @@ export function FavoritesPage() {
         </>
     )
 }
+
+export default FavoritesPage
