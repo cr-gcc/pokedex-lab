@@ -59,12 +59,12 @@ export function Header() {
                                             !isAuthenticated && {
                                                 label: 'Login',
                                                 iconClassName: "fa-solid fa-right-to-bracket",
-                                                onClick: () => navigate('/login')
+                                                onClick: () => { navigate('/login') }
                                             },
                                             !isAuthenticated && {
                                                 label: 'Registro',
                                                 iconClassName: "fa-solid fa-user-plus",
-                                                onClick: () => navigate('/register')
+                                                onClick: () => { navigate('/register') }
                                             },
                                             isAuthenticated && {
                                                 label: 'Mi Perfil',
@@ -74,9 +74,9 @@ export function Header() {
                                             isAuthenticated && {
                                                 label: 'Logout',
                                                 iconClassName: "fa-solid fa-right-to-bracket",
-                                                onClick: () => handleLogout()
+                                                onClick: () => { handleLogout() }
                                             }
-                                        ].filter(Boolean)}
+                                        ].filter(Boolean) as { label: string; iconClassName?: string; onClick: () => void }[]}
                                     />
                                 </li>
                             </ul>
