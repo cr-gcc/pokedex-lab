@@ -130,7 +130,7 @@ export function Header() {
 
                 {/* Drawer links */}
                 <div className="px-6 py-3 border-b border-slate-700">
-                    <h3 className='text-blue-400'>Hola {user?.username ? user.username : 'Invitado'}!</h3>
+                    <h3 className='text-blue-400 text-xl'>Hola {user?.username ? user.username : 'Invitado'}!</h3>
                 </div>
                 <ul className="flex flex-col px-6 py-3 gap-2 text-lg flex-1">
                     <li>
