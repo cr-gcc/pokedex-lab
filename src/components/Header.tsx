@@ -69,12 +69,7 @@ export function Header() {
                                             isAuthenticated && {
                                                 label: 'Mi Perfil',
                                                 iconClassName: "fa-solid fa-user",
-                                                onClick: () => { }
-                                            },
-                                            isAuthenticated && {
-                                                label: 'Mi Deck',
-                                                iconClassName: "fa-solid fa-list",
-                                                onClick: () => navigate('/favorites')
+                                                onClick: () => { alert('Mi Perfil') }
                                             },
                                             isAuthenticated && {
                                                 label: 'Logout',
