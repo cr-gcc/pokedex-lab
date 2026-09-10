@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react"
 import { useRouteError, isRouteErrorResponse, useNavigate } from 'react-router';
 import pokemonBg from '@/assets/images/banners/pokemon_wp.png';
 
@@ -36,6 +37,7 @@ export function ErrorPage() {
             className="min-h-screen w-full bg-cover bg-center bg-no-repeat flex items-center justify-center p-4 relative"
             style={{ backgroundImage: `url(${pokemonBg})` }}
         >
+            <Analytics />
             <div className="absolute inset-0 bg-black/50" />
             <div className="relative w-full max-w-md bg-white/10 backdrop-blur-md rounded-3xl shadow-2xl p-10 border border-white/20 z-10 text-center">
                 <div className="relative mb-6">
